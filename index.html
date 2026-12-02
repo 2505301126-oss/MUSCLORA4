@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MUSCLORA — Premium gym nutrition and supplements. Shop whey protein isolate, creatine, pre-workout, BCAAs, and mass gainers. Lab-tested fitness fuel delivered to your door." />
+  <meta name="keywords" content="MUSCLORA, whey protein, protein powder, creatine, pre-workout, BCAA, mass gainer, gym supplements, sports nutrition" />
+  <title>MUSCLORA — Premium Protein & Gym Nutrition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <span class="loader-logo">MUSC<span>LORA</span></span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-tagline">FUELING YOUR POWER...</p>
+  </div>
+</div>
+
+<!-- ========== CART DRAWER ========== -->
+<div id="cartOverlay" class="cart-overlay"></div>
+<aside id="cartDrawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3>Your Cart (<span id="cartCountDrawer">0</span>)</h3>
+    <button id="closeCart" class="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <span>Add some protein &amp; fuel to your stack!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-primary btn-full">Proceed to Checkout</button>
+    <button class="btn-outline btn-full" id="clearCartBtn">Clear Cart</button>
+  </div>
+</aside>
+
+<!-- ========== QUICK VIEW MODAL ========== -->
+<div id="modalOverlay" class="modal-overlay"></div>
+<div id="quickViewModal" class="quick-view-modal">
+  <button id="closeModal" class="modal-close" aria-label="Close modal">✕</button>
+  <div class="modal-inner">
+    <div class="modal-image">
+      <div id="modalProductImg" class="product-img-placeholder"></div>
+      <div class="modal-badges" id="modalBadges"></div>
+    </div>
+    <div class="modal-details">
+      <span id="modalCategory" class="modal-cat"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-rating" id="modalRating"></div>
+      <div class="modal-price-row">
+        <span id="modalPrice" class="modal-price"></span>
+        <span id="modalOrigPrice" class="modal-orig-price"></span>
+        <span id="modalDiscount" class="modal-discount-badge"></span>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-qty">
+        <button class="qty-btn" id="qtyMinus">−</button>
+        <span id="qtyValue">1</span>
+        <button class="qty-btn" id="qtyPlus">+</button>
+      </div>
+      <div class="modal-actions">
+        <button id="modalAddCart" class="btn-primary btn-full">Add to Cart</button>
+        <button id="modalWishlist" class="btn-icon-lg" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="modal-specs" id="modalSpecs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<header id="navbar" class="navbar">
+  <div class="nav-container">
+    <!-- Logo -->
+    <a href="#" class="nav-logo" id="navLogo" aria-label="MUSCLORA Home">
+      MUSC<span>LORA</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#categories" class="nav-link">Categories</a>
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#supplements" class="nav-link">Best Sellers</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav-icon-btn wishlist-btn" id="wishlistBtn" aria-label="Wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="wishlistCount" class="badge" style="display:none">0</span>
+      </button>
+      <button class="nav-icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cartCount" class="badge" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div id="searchBar" class="search-bar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search whey protein, creatine, pre-workout..." autocomplete="off" />
+      <button id="searchClear" aria-label="Clear search">✕</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu">
+  <a href="#home" class="mobile-link">Home</a>
+  <a href="#categories" class="mobile-link">Categories</a>
+  <a href="#products" class="mobile-link">Products</a>
+  <a href="#supplements" class="mobile-link">Best Sellers</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ========== HERO SECTION ========== -->
+<section id="home" class="hero">
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Background Grid -->
+  <div class="hero-grid"></div>
+
+  <!-- Floating orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-text" id="heroText">
+      <div class="hero-pre-title">
+        <span class="pulse-dot"></span>
+        <span>PURE PERFORMANCE 2026</span>
+      </div>
+      <h1 id="heroTitle" class="hero-title">
+        FUEL YOUR
+        <span class="text-gradient" id="heroSpan">GAINS</span>
+      </h1>
+      <p class="hero-subtitle">
+        Lab-tested whey proteins, creatine &amp; elite gym nutrition. <br class="hidden-mob"/>
+        Crafted for athletes who refuse to settle.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#products" class="btn-primary btn-hero">
+          Shop Protein
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#supplements" class="btn-glass btn-hero">
+          Explore Best Sellers
+        </a>
+      </div>
+
+      <!-- Hero Stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="10000">0</span><span>+</span>
+          <span class="stat-label">Happy Athletes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="150">0</span><span>+</span>
+          <span class="stat-label">Nutrition Formulas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="30">0</span><span>+</span>
+          <span class="stat-label">Flavours &amp; Blends</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span><span>%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual side -->
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-badge-ring">
+        <div class="hero-product-showcase">
+          <img src="images/whey-isolate.jpg" alt="MUSCLORA Whey Isolate 2kg Protein Tub" decoding="async" />
+          <span class="hero-product-tag">🏆 #1 Choice</span>
+        </div>
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+      </div>
+      <div class="hero-floating-cards">
+        <div class="float-card float-card1">
+          <span class="float-icon">⚡</span>
+          <div>
+            <strong>Fast Delivery</strong>
+            <small>2-3 Business Days</small>
+          </div>
+        </div>
+        <div class="float-card float-card2">
+          <span class="float-icon">🔒</span>
+          <div>
+            <strong>Secure Payment</strong>
+            <small>100% Protected</small>
+          </div>
+        </div>
+        <div class="float-card float-card3">
+          <span class="float-icon">↩</span>
+          <div>
+            <strong>Easy Returns</strong>
+            <small>30-Day Policy</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ========== MARQUEE BANNER ========== -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> FREE SHIPPING ABOVE ₹1999</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> 100% LAB TESTED &amp; COA VERIFIED</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> ZERO AMINO SPIKING GUARANTEE</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> 30-DAY HASSLE-FREE RETURNS</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> FREE SHIPPING ABOVE ₹1999</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> 100% LAB TESTED &amp; COA VERIFIED</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> ZERO AMINO SPIKING GUARANTEE</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> 30-DAY HASSLE-FREE RETURNS</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> FREE SHIPPING ABOVE ₹1999</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> 100% LAB TESTED &amp; COA VERIFIED</div>
+  </div>
+</div>
+
+<!-- ========== CATEGORIES SECTION ========== -->
+<section id="categories" class="section categories-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">EXPLORE</span>
+      <h2 class="section-title">Shop by <span class="text-gradient">Category</span></h2>
+      <p class="section-subtitle">Find the purest proteins, creatine, and daily nutrition to fuel your training</p>
+    </div>
+    <div class="categories-grid reveal">
+      <div class="category-card cat-featured" data-category="protein" onclick="filterProducts('protein')">
+        <div class="cat-icon-wrap">
+          <div class="cat-icon">🥛</div>
+        </div>
+        <div class="cat-info">
+          <h3>Whey &amp; Proteins</h3>
+          <p>Isolates, Concentrates, Casein &amp; Plant</p>
+          <span class="cat-count">48 Products</span>
+        </div>
+        <div class="cat-arrow">→</div>
+        <div class="cat-glow"></div>
+      </div>
+      <div class="category-card" data-category="preworkout" onclick="filterProducts('preworkout')">
+        <div class="cat-icon-wrap">
+          <div class="cat-icon">⚡</div>
+        </div>
+        <div class="cat-info">
+          <h3>Pre-Workout</h3>
+          <p>High-Stim Energy, Pump &amp; Focus</p>
+          <span class="cat-count">26 Products</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="category-card" data-category="creatine" onclick="filterProducts('creatine')">
+        <div class="cat-icon-wrap">
+          <div class="cat-icon">💪</div>
+        </div>
+        <div class="cat-info">
+          <h3>Creatine &amp; Strength</h3>
+          <p>Monohydrate, HCL &amp; Strength Blends</p>
+          <span class="cat-count">18 Products</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="category-card cat-supplement" data-category="recovery" onclick="filterProducts('recovery')">
+        <div class="cat-icon-wrap">
+          <div class="cat-icon">🧬</div>
+        </div>
+        <div class="cat-info">
+          <h3>BCAAs &amp; Recovery</h3>
+          <p>EAAs, Glutamine &amp; Electrolytes</p>
+          <span class="cat-count">32 Products</span>
+        </div>
+        <div class="cat-arrow">→</div>
+        <div class="cat-glow"></div>
+      </div>
+      <div class="category-card" data-category="essentials" onclick="filterProducts('essentials')">
+        <div class="cat-icon-wrap">
+          <div class="cat-icon">💊</div>
+        </div>
+        <div class="cat-info">
+          <h3>Vitamins &amp; Shakers</h3>
+          <p>Omega-3, Multivitamins &amp; Bottles</p>
+          <span class="cat-count">40+ Products</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROMO BANNER ========== -->
+<section class="promo-banner section">
+  <div class="container">
+    <div class="promo-grid reveal">
+      <div class="promo-card promo-card1">
+        <div class="promo-content">
+          <span class="promo-tag">Limited Offer</span>
+          <h3>Up to 40% OFF</h3>
+          <p>On MUSCLORA Whey Isolate &amp; Protein Tubs</p>
+          <a href="#products" class="btn-primary btn-sm">Shop Protein →</a>
+        </div>
+        <div class="promo-thumb">
+          <img src="images/whey-isolate.jpg" alt="MUSCLORA Whey Isolate" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="promo-card promo-card2">
+        <div class="promo-content">
+          <span class="promo-tag">Hot Deal</span>
+          <h3>Buy 2 Get 1 Free</h3>
+          <p>On All Creatine, BCAA &amp; Pre-Workout Stacks</p>
+          <a href="#supplements" class="btn-primary btn-sm">Claim Now →</a>
+        </div>
+        <div class="promo-icon">⚡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS SECTION ========== -->
+<section id="products" class="section products-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">CATALOG</span>
+      <h2 class="section-title">Featured <span class="text-gradient">Products</span></h2>
+      <p class="section-subtitle">Scientifically dosed nutrition, built for peak performance</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar reveal">
+      <div class="filter-tabs" id="filterTabs" role="tablist">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-tab" data-filter="protein" role="tab">Protein</button>
+        <button class="filter-tab" data-filter="preworkout" role="tab">Pre-Workout</button>
+        <button class="filter-tab" data-filter="creatine" role="tab">Creatine</button>
+        <button class="filter-tab" data-filter="recovery" role="tab">Recovery</button>
+        <button class="filter-tab" data-filter="essentials" role="tab">Essentials</button>
+      </div>
+      <div class="sort-select-wrap">
+        <select id="sortSelect" class="sort-select" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="load-more-wrap reveal">
+      <button class="btn-outline" id="loadMoreBtn">Load More Products</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BEST SELLERS CAROUSEL ========== -->
+<section id="supplements" class="section bestsellers-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">TOP PICKS</span>
+      <h2 class="section-title">Best Selling <span class="text-gradient">Proteins &amp; Stacks</span></h2>
+      <p class="section-subtitle">Fuel your body with scientifically-backed nutrition</p>
+    </div>
+    <div class="carousel-wrapper reveal">
+      <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">‹</button>
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">›</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots" role="tablist"></div>
+  </div>
+</section>
+
+<!-- ========== WHY MUSCLORA ========== -->
+<section class="section why-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">WHY US</span>
+      <h2 class="section-title">The <span class="text-gradient">MUSCLORA</span> Difference</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h4>Lightning Fast Delivery</h4>
+        <p>Get your protein and supplements delivered in 2-3 business days with real-time tracking across India.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔬</div>
+        <h4>3rd-Party Lab Tested</h4>
+        <p>Every batch is tested for heavy metals, protein accuracy, and purity. Zero amino spiking, ever.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🥛</div>
+        <h4>Clean, Pure Formulas</h4>
+        <p>Cold-filtered whey isolates, digestive enzymes, and zero added sugar for smooth mixability and fast uptake.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h4>Certified Nutrition Advisors</h4>
+        <p>Our sports nutrition specialists help you pick the right protein and supplement stack for your goals.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h4>100% Authentic &amp; Secure</h4>
+        <p>QR-verified authenticity seals on every tub plus encrypted UPI, card, wallet, and 0% EMI checkout.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">↩</div>
+        <h4>Easy 30-Day Returns</h4>
+        <p>Changed your mind? Return any unopened product within 30 days. No questions, no hassle, full refund.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials" class="section testimonials-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">REVIEWS</span>
+      <h2 class="section-title">What Athletes <span class="text-gradient">Are Saying</span></h2>
+      <p class="section-subtitle">Real reviews from real athletes across India</p>
+    </div>
+    <div class="testimonials-grid reveal" id="testimonialsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== BRAND PARTNERS ========== -->
+<section class="brand-partners section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">PARTNERSHIPS</span>
+      <h2 class="section-title">Trusted <span class="text-gradient">Nutrition Brands</span></h2>
+    </div>
+    <div class="brands-marquee reveal">
+      <div class="brands-track" id="brandsTrack">
+        <span class="brand-pill">MUSCLORA Pro</span>
+        <span class="brand-pill">ON Gold Standard</span>
+        <span class="brand-pill">MuscleBlaze</span>
+        <span class="brand-pill">Dymatize</span>
+        <span class="brand-pill">Myprotein</span>
+        <span class="brand-pill">MuscleTech</span>
+        <span class="brand-pill">BSN Syntha</span>
+        <span class="brand-pill">Isopure</span>
+        <span class="brand-pill">Ghost Lifestyle</span>
+        <span class="brand-pill">GNC Pro</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="brand-pill">MUSCLORA Pro</span>
+        <span class="brand-pill">ON Gold Standard</span>
+        <span class="brand-pill">MuscleBlaze</span>
+        <span class="brand-pill">Dymatize</span>
+        <span class="brand-pill">Myprotein</span>
+        <span class="brand-pill">MuscleTech</span>
+        <span class="brand-pill">BSN Syntha</span>
+        <span class="brand-pill">Isopure</span>
+        <span class="brand-pill">Ghost Lifestyle</span>
+        <span class="brand-pill">GNC Pro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="newsletter-section section">
+  <div class="container">
+    <div class="newsletter-card reveal">
+      <div class="newsletter-deco deco1"></div>
+      <div class="newsletter-deco deco2"></div>
+      <div class="newsletter-content">
+        <span class="section-tag">STAY UPDATED</span>
+        <h2>Get <span class="text-gradient">Exclusive Deals</span> &amp; Nutrition Guides</h2>
+        <p>Join 50,000+ athletes getting weekly protein drops, macro tips, and early access to new flavours.</p>
+        <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email address" required id="newsletterEmail" />
+            <button type="submit" class="btn-primary">Subscribe Free</button>
+          </div>
+          <p class="newsletter-note">🔒 No spam, ever. Unsubscribe anytime.</p>
+        </form>
+        <div id="newsletterSuccess" class="newsletter-success" style="display:none">
+          <span>🎉</span> Thanks for subscribing! Welcome to the MUSCLORA family!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer id="contact" class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col footer-brand-col">
+          <a href="#" class="footer-logo">MUSC<span>LORA</span></a>
+          <p class="footer-tagline">Your #1 destination for pure whey protein, creatine, and lab-tested gym nutrition in India. Built for those who train hard.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+            <a href="#" class="social-link" aria-label="Facebook">👥</a>
+            <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          </div>
+          <div class="footer-badges">
+            <div class="trust-badge">✅ Lab Tested</div>
+            <div class="trust-badge">📦 Fast Shipping</div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#products">Shop Protein</a></li>
+            <li><a href="#supplements">Best Sellers</a></li>
+            <li><a href="#">Nutrition Blog</a></li>
+            <li><a href="#">Affiliate Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="footer-col">
+          <h5>Customer Care</h5>
+          <ul>
+            <li><a href="#">Track My Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Lab Reports (COA)</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col">
+          <h5>Get In Touch</h5>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <span>📍</span>
+              <span>NH71A, Geeta University, Naultha, Panipat, Haryana - 132145</span>
+            </div>
+            <div class="footer-contact-item">
+              <span>📞</span>
+              <a href="tel:+919053771272">+91 90537 71272</a>
+            </div>
+            <div class="footer-contact-item">
+              <span>✉️</span>
+              <a href="mailto:support@musclora.in">support@musclora.in</a>
+            </div>
+            <div class="footer-contact-item">
+              <span>🕐</span>
+              <span>Mon–Sat, 9AM–7PM IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <p>© 2026 MUSCLORA. All rights reserved. Made with ❤️ for fitness enthusiasts.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scrollTop" class="scroll-top" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+<!-- Chatbase Chatbot -->
+<script>
+  window.embeddedChatbotConfig = {
+    chatbotId: "jVDHwGa5LnQkRyHDgfuW_",
+    domain: "www.chatbase.co"
+  }
+</script>
+<script
+  src="https://www.chatbase.co/embed.min.js"
+  chatbotId="jVDHwGa5LnQkRyHDgfuW_"
+  domain="www.chatbase.co"
+  defer>
+</script>
+</body>
+</html>
